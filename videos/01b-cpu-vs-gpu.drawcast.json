@@ -1,6 +1,6 @@
 {
   "drawcast": 1,
-  "title": "彻底想透 CPU 与 GPU：为什么大模型偏偏离不开显卡？",
+  "title": "为什么 AI 时代，全世界疯抢“游戏显卡”？3 分钟彻底看懂 CPU 与 GPU",
   "cover": 1,
   "canvas": {
     "width": 1280,
@@ -9,227 +9,329 @@
   },
   "steps": [
     {
-      "say": "同样一笔芯片预算，CPU像8位全能博士生，而GPU像10000个流水线小学生，这就是大模型离不开显卡的根本原因。",
+      "say": "你有没有想过一个很反直觉的事？你电脑里几千块的 CPU 啥活都能干，为什么到了 AI 时代，全世界巨头反而抢破头，去买几十万一张的“游戏显卡” GPU？",
       "pause": 0.4,
       "do": [
         {
           "enter": "none",
           "add": [
-            { "id": "title1", "type": "text", "x": 640, "y": 32, "textAlign": "center", "fontSize": 28, "text": "同一块硅片预算，两种完全不同的大脑", "color": "black" }
+            { "id": "h_title", "type": "text", "x": 640, "y": 42, "textAlign": "center", "fontSize": 32, "text": "为什么 AI 时代，全世界疯抢“游戏显卡”？", "color": "black" }
           ]
         },
         {
           "at": "CPU",
           "add": [
-            { "id": "cpu_box", "type": "rectangle", "x": 90, "y": 110, "width": 480, "height": 440, "color": "blue" },
-            { "id": "cpu_hdr", "type": "text", "x": 330, "y": 130, "textAlign": "center", "fontSize": 24, "text": "CPU 中央处理器", "color": "blue" },
-            { "id": "cpu_sub", "type": "text", "x": 330, "y": 166, "textAlign": "center", "fontSize": 18, "text": "8 位全能博士生（少而精）", "color": "gray" },
-            { "id": "cpu_ctrl", "type": "rectangle", "x": 130, "y": 215, "width": 400, "height": 115, "label": "复杂调度室 + 分支预测", "color": "blue" },
-            { "id": "cpu_cache", "type": "rectangle", "x": 130, "y": 350, "width": 400, "height": 90, "label": "超大高速缓存 Cache", "color": "violet" },
-            { "id": "cpu_alu", "type": "rectangle", "x": 130, "y": 460, "width": 400, "height": 65, "label": "算术逻辑单元 ALU（仅占一小块）", "color": "orange" }
+            { "id": "h_cpu", "type": "rectangle", "x": 150, "y": 175, "width": 320, "height": 260, "color": "blue" },
+            { "id": "h_cpu_t", "type": "text", "x": 310, "y": 235, "textAlign": "center", "fontSize": 34, "text": "CPU", "color": "blue" },
+            { "id": "h_cpu_s", "type": "text", "x": 310, "y": 300, "textAlign": "center", "fontSize": 22, "text": "电脑总管家\n啥活都能干", "color": "gray" }
+          ]
+        },
+        {
+          "at": "几十万",
+          "add": [
+            { "id": "h_gpu", "type": "rectangle", "x": 810, "y": 175, "width": 320, "height": 260, "color": "teal" },
+            { "id": "h_gpu_t", "type": "text", "x": 970, "y": 235, "textAlign": "center", "fontSize": 34, "text": "GPU", "color": "teal" },
+            { "id": "h_gpu_s", "type": "text", "x": 970, "y": 300, "textAlign": "center", "fontSize": 22, "text": "曾经只为打游戏\n如今几十万一张抢不到", "color": "red" }
           ]
         },
         {
           "at": "GPU",
           "add": [
-            { "id": "gpu_box", "type": "rectangle", "x": 710, "y": 110, "width": 480, "height": 440, "color": "teal" },
-            { "id": "gpu_hdr", "type": "text", "x": 950, "y": 130, "textAlign": "center", "fontSize": 24, "text": "GPU 图形处理器", "color": "teal" },
-            { "id": "gpu_sub", "type": "text", "x": 950, "y": 166, "textAlign": "center", "fontSize": 18, "text": "10,000 个流水线小学生（多而齐）", "color": "gray" },
-            { "id": "gpu_ctrl", "type": "rectangle", "x": 750, "y": 215, "width": 400, "height": 52, "label": "极简统一工头（一声口令齐步走）", "color": "teal" },
-            { "id": "g1", "type": "rectangle", "x": 750, "y": 288, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "g2", "type": "rectangle", "x": 854, "y": 288, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "g3", "type": "rectangle", "x": 958, "y": 288, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "g4", "type": "rectangle", "x": 1062, "y": 288, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "g5", "type": "rectangle", "x": 750, "y": 352, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "g6", "type": "rectangle", "x": 854, "y": 352, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "g7", "type": "rectangle", "x": 958, "y": 352, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "g8", "type": "rectangle", "x": 1062, "y": 352, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "g9", "type": "rectangle", "x": 750, "y": 416, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "g10", "type": "rectangle", "x": 854, "y": 416, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "g11", "type": "rectangle", "x": 958, "y": 416, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "g12", "type": "rectangle", "x": 1062, "y": 416, "width": 88, "height": 48, "label": "核", "color": "green" },
-            { "id": "gpu_foot", "type": "text", "x": 950, "y": 486, "textAlign": "center", "fontSize": 18, "text": "密密麻麻铺满上万个乘加小算盘", "color": "green" }
+            { "id": "h_vs", "type": "text", "x": 640, "y": 280, "textAlign": "center", "fontSize": 40, "text": "VS", "color": "orange" },
+            { "id": "h_q", "type": "text", "x": 640, "y": 500, "textAlign": "center", "fontSize": 24, "text": "秘密藏在一块指甲盖大小的硅片里", "color": "gray" }
           ]
         }
       ]
     },
     {
-      "say": "CPU把绝大部分面积留给复杂调度和大缓存，专门对付充满条件分支的串行任务，比如跑操作系统和编译代码。",
+      "say": "答案其实非常接地气：一块芯片只有指甲盖那么大，能用的面积和预算都是写死的。芯片厂摆在面前的，是两种完全相反的雇人策略。",
       "pause": 0.3,
       "do": [
-        { "at": "复杂调度", "point": "cpu_ctrl" },
-        { "at": "大缓存", "pulse": "cpu_cache" },
-        { "at": "串行任务", "pulse": "cpu_alu" }
+        {
+          "at": "一块芯片",
+          "remove": ["h_title", "h_cpu", "h_cpu_t", "h_cpu_s", "h_gpu", "h_gpu_t", "h_gpu_s", "h_vs", "h_q"]
+        },
+        {
+          "at": "一块芯片",
+          "add": [
+            { "id": "s2_t", "type": "text", "x": 640, "y": 36, "textAlign": "center", "fontSize": 28, "text": "同一块芯片面积，两种雇人策略", "color": "black" },
+            { "id": "cpu_f", "type": "rectangle", "x": 90, "y": 115, "width": 470, "height": 445, "color": "blue" },
+            { "id": "cpu_ht", "type": "text", "x": 325, "y": 135, "textAlign": "center", "fontSize": 24, "text": "CPU：8 位全能博士生", "color": "blue" },
+            { "id": "gpu_f", "type": "rectangle", "x": 720, "y": 115, "width": 470, "height": 445, "color": "teal" },
+            { "id": "gpu_ht", "type": "text", "x": 955, "y": 135, "textAlign": "center", "fontSize": 24, "text": "GPU：10,000 个流水线小学生", "color": "teal" }
+          ]
+        }
       ]
     },
     {
-      "say": "而大语言模型百分之九十五以上的计算，都是整齐划一的矩阵乘法，没有弯弯绕绕，GPU一声口令，上万核心同时算完，快出几十倍。",
+      "say": "先看左边 CPU。它雇的就像 8 位全能博士生导师：绝大部分面积建了豪华调度室和超大草稿抽屉，专门随机应变处理复杂逻辑，真正做加减乘除的算盘，只占底下一小条。",
+      "pause": 0.3,
+      "do": [
+        {
+          "at": "豪华调度室",
+          "add": { "id": "c_ctrl", "type": "rectangle", "x": 130, "y": 195, "width": 390, "height": 125, "label": "豪华调度室（应付复杂 if/else）", "color": "blue" }
+        },
+        {
+          "at": "草稿抽屉",
+          "add": { "id": "c_cache", "type": "rectangle", "x": 130, "y": 340, "width": 390, "height": 100, "label": "超大高速缓存 Cache", "color": "violet" }
+        },
+        {
+          "at": "算盘",
+          "add": { "id": "c_alu", "type": "rectangle", "x": 130, "y": 462, "width": 390, "height": 68, "label": "真正算数的小算盘（仅占一小条）", "color": "orange" }
+        }
+      ]
+    },
+    {
+      "say": "可当年人们想打 4K 游戏时，博士生彻底傻眼了。一块屏幕有整整 830 万个像素点，每秒要刷新 60 次，每个点都得重新算一遍光照和颜色。",
+      "pause": 0.3,
+      "do": [
+        {
+          "at": "830 万个像素点",
+          "remove": ["s2_t", "cpu_f", "cpu_ht", "gpu_f", "gpu_ht", "c_ctrl", "c_cache", "c_alu"]
+        },
+        {
+          "at": "830 万个像素点",
+          "add": [
+            { "id": "s4_t", "type": "text", "x": 640, "y": 36, "textAlign": "center", "fontSize": 28, "text": "难题来了：一秒钟刷 60 遍 830 万像素！", "color": "black" },
+            { "id": "px_cpu", "type": "rectangle", "x": 80, "y": 210, "width": 230, "height": 180, "label": "CPU\n8 位博士生", "color": "blue" },
+            { "id": "scr", "type": "rectangle", "x": 520, "y": 115, "width": 640, "height": 420, "color": "gray" },
+            { "id": "scr_t", "type": "text", "x": 840, "y": 134, "textAlign": "center", "fontSize": 20, "text": "4K 屏幕（830 万像素 × 60 帧/秒）", "color": "gray" },
+            { "id": "p1", "type": "rectangle", "x": 570, "y": 190, "width": 110, "height": 80, "label": "像素1", "color": "gray" },
+            { "id": "p2", "type": "rectangle", "x": 705, "y": 190, "width": 110, "height": 80, "label": "像素2", "color": "gray" },
+            { "id": "p3", "type": "rectangle", "x": 840, "y": 190, "width": 110, "height": 80, "label": "像素3", "color": "gray" },
+            { "id": "p4", "type": "rectangle", "x": 975, "y": 190, "width": 110, "height": 80, "label": "像素4", "color": "gray" },
+            { "id": "p5", "type": "rectangle", "x": 570, "y": 295, "width": 110, "height": 80, "label": "像素5", "color": "gray" },
+            { "id": "p6", "type": "rectangle", "x": 705, "y": 295, "width": 110, "height": 80, "label": "像素6", "color": "gray" },
+            { "id": "p7", "type": "rectangle", "x": 840, "y": 295, "width": 110, "height": 80, "label": "像素7", "color": "gray" },
+            { "id": "p8", "type": "rectangle", "x": 975, "y": 295, "width": 110, "height": 80, "label": "像素8", "color": "gray" },
+            { "id": "p9", "type": "rectangle", "x": 570, "y": 400, "width": 110, "height": 80, "label": "像素9", "color": "gray" },
+            { "id": "p10", "type": "rectangle", "x": 705, "y": 400, "width": 110, "height": 80, "label": "像素10", "color": "gray" },
+            { "id": "p11", "type": "rectangle", "x": 840, "y": 400, "width": 110, "height": 80, "label": "像素11", "color": "gray" },
+            { "id": "p12", "type": "rectangle", "x": 975, "y": 400, "width": 110, "height": 80, "label": "像素12", "color": "gray" }
+          ]
+        }
+      ]
+    },
+    {
+      "say": "就算博士生单题算得飞快，8 个人轮流去算 830 万个点，也只能一个接一个排队涂色，画面直接卡成幻灯片！",
+      "pause": 0.3,
+      "do": [
+        { "at": "一个接一个", "update": { "id": "p1", "color": "blue" } },
+        { "at": "排队", "update": { "id": "p2", "color": "blue" } },
+        { "at": "涂色", "update": { "id": "p3", "color": "blue" } },
+        { "at": "幻灯片", "add": { "id": "lag_tag", "type": "text", "x": 195, "y": 430, "textAlign": "center", "fontSize": 24, "text": "串行排队\n卡成 PPT！", "color": "red" } }
+      ]
+    },
+    {
+      "say": "显卡设计师灵机一动：画这些像素根本不需要动脑子拐弯啊！干脆砍掉豪华调度室，把芯片塞满上万个只会做小学乘加法的小核心，只要一个工头拿大喇叭喊一声——",
+      "pause": 0.2,
+      "do": [
+        { "at": "显卡设计师", "remove": ["px_cpu", "lag_tag"] },
+        {
+          "at": "砍掉豪华调度室",
+          "add": [
+            { "id": "px_gpu", "type": "rectangle", "x": 80, "y": 145, "width": 270, "height": 340, "color": "teal" },
+            { "id": "px_gt", "type": "text", "x": 215, "y": 168, "textAlign": "center", "fontSize": 22, "text": "GPU 万核方阵", "color": "teal" },
+            { "id": "px_boss", "type": "rectangle", "x": 105, "y": 210, "width": 220, "height": 54, "label": "统一工头（大喇叭）", "color": "orange" },
+            { "id": "px_kids", "type": "rectangle", "x": 105, "y": 286, "width": 220, "height": 170, "label": "10,000 个乘加小核心\n齐步听口令", "color": "green" }
+          ]
+        },
+        { "at": "大喇叭", "pulse": "px_boss" }
+      ]
+    },
+    {
+      "say": "全体乘以 0.8 再加 12！话音刚落，上万个核心同一拍齐刷刷算完，整块屏幕一瞬间全部点亮！",
       "pause": 0.4,
       "do": [
-        { "at": "矩阵乘法", "point": "gpu_ctrl" },
-        { "at": "上万核心", "pulse": ["g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11", "g12"] }
+        { "at": "话音刚落", "add": { "id": "shout_arr", "type": "arrow", "from": "px_gpu", "to": "scr", "label": "同一拍并行", "color": "green" } },
+        { "at": "同一拍", "send": { "along": "shout_arr", "color": "green" } },
+        {
+          "at": "全部点亮",
+          "duration": 0,
+          "update": [
+            { "id": "p1", "color": "green" },
+            { "id": "p2", "color": "green" },
+            { "id": "p3", "color": "green" },
+            { "id": "p4", "color": "green" },
+            { "id": "p5", "color": "green" },
+            { "id": "p6", "color": "green" },
+            { "id": "p7", "color": "green" },
+            { "id": "p8", "color": "green" },
+            { "id": "p9", "color": "green" },
+            { "id": "p10", "color": "green" },
+            { "id": "p11", "color": "green" },
+            { "id": "p12", "color": "green" }
+          ]
+        },
+        { "at": "全部点亮", "pulse": "scr" }
       ]
     },
     {
-      "say": "不过光有算盘还不够。主板普通内存RAM和显卡显存VRAM之间，只隔着一根细水管PCIe，带宽差出几十倍。",
+      "say": "几十年后 AI 爆发了。科学家掀开大语言模型的引擎盖一看，乐坏了：大模型百分之九十五以上的计算，竟然全是海量的矩阵乘法——没有弯弯绕绕，简直就是给这群小学生量身定做的纯体力活！",
+      "pause": 0.4,
+      "do": [
+        {
+          "at": "引擎盖",
+          "remove": ["s4_t", "px_gpu", "px_gt", "px_boss", "px_kids", "scr", "scr_t", "shout_arr", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10", "p11", "p12"]
+        },
+        {
+          "at": "引擎盖",
+          "add": [
+            { "id": "s8_t", "type": "text", "x": 640, "y": 38, "textAlign": "center", "fontSize": 28, "text": "大模型 95% 的计算 = 超大规模矩阵乘法", "color": "black" },
+            { "id": "mat_box", "type": "rectangle", "x": 110, "y": 190, "width": 360, "height": 230, "label": "大语言模型内部\n几百亿个小数两两相乘相加\n（几乎没有 if/else）", "color": "violet" },
+            { "id": "gpu_win", "type": "rectangle", "x": 790, "y": 190, "width": 380, "height": 230, "label": "GPU 万核 + 张量核心\n一口气并行碾压\n比 CPU 快几十到上百倍", "color": "teal" },
+            { "id": "mat_arr", "type": "arrow", "from": "mat_box", "to": "gpu_win", "label": "天作之合", "color": "green" }
+          ]
+        },
+        { "at": "纯体力活", "send": { "along": "mat_arr", "color": "green" } },
+        { "at": "纯体力活", "pulse": "gpu_win" }
+      ]
+    },
+    {
+      "say": "听到这你可能会觉得：那显卡不就是核越多越快吗？大错特错！其实在跑大模型聊天时，这上万个核心，经常有百分之九十的时间在集体发呆！",
+      "pause": 0.5,
+      "do": [
+        { "at": "大错特错", "remove": ["s8_t", "mat_box", "gpu_win", "mat_arr"] },
+        {
+          "at": "大错特错",
+          "add": [
+            { "id": "s9_q1", "type": "text", "x": 640, "y": 210, "textAlign": "center", "fontSize": 40, "text": "反转来了！", "color": "red" },
+            { "id": "s9_q2", "type": "text", "x": 640, "y": 310, "textAlign": "center", "fontSize": 32, "text": "为什么上万个 GPU 核心\n90% 的时间都在发呆？", "color": "black" }
+          ]
+        },
+        { "at": "集体发呆", "pulse": "s9_q2" }
+      ]
+    },
+    {
+      "say": "想明白这件事，得先看“模型住在哪”。电脑主板上插着普通内存 RAM，但它和显卡之间，只连着一根很细的水管，叫 PCIe，每秒只能过几十 GB。",
       "pause": 0.3,
       "do": [
+        { "at": "普通内存", "remove": ["s9_q1", "s9_q2"] },
         {
           "at": "普通内存",
-          "remove": ["title1", "cpu_box", "cpu_hdr", "cpu_sub", "cpu_ctrl", "cpu_cache", "cpu_alu", "gpu_box", "gpu_hdr", "gpu_sub", "gpu_ctrl", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "g9", "g10", "g11", "g12", "gpu_foot"]
-        },
-        {
-          "at": "普通内存",
           "add": [
-            { "id": "t2", "type": "text", "x": 640, "y": 36, "textAlign": "center", "fontSize": 28, "text": "为什么大模型权重必须塞进显卡显存？", "color": "black" },
-            { "id": "ram_box", "type": "rectangle", "x": 80, "y": 170, "width": 280, "height": 240, "color": "blue" },
-            { "id": "ram_t", "type": "text", "x": 220, "y": 210, "textAlign": "center", "fontSize": 22, "text": "主板内存 RAM", "color": "blue" },
-            { "id": "ram_s", "type": "text", "x": 220, "y": 265, "textAlign": "center", "fontSize": 18, "text": "紧挨 CPU\n容量大但离显卡远", "color": "gray" }
+            { "id": "s10_t", "type": "text", "x": 640, "y": 36, "textAlign": "center", "fontSize": 28, "text": "第一关：为什么模型必须装进显卡显存？", "color": "black" },
+            { "id": "m_ram", "type": "rectangle", "x": 90, "y": 195, "width": 250, "height": 200, "label": "主板内存 RAM\n离 CPU 近", "color": "blue" },
+            { "id": "m_gpu", "type": "rectangle", "x": 880, "y": 195, "width": 310, "height": 200, "label": "GPU 计算核心", "color": "teal" },
+            { "id": "m_pcie", "type": "arrow", "from": "m_ram", "to": "m_gpu", "label": "细水管 PCIe（几十 GB/s）", "color": "red" }
           ]
         },
-        {
-          "at": "显存VRAM",
-          "add": [
-            { "id": "vram_box", "type": "rectangle", "x": 760, "y": 140, "width": 440, "height": 330, "color": "teal" },
-            { "id": "vram_t", "type": "text", "x": 980, "y": 168, "textAlign": "center", "fontSize": 22, "text": "显卡板载显存 VRAM", "color": "teal" },
-            { "id": "vram_w", "type": "rectangle", "x": 800, "y": 220, "width": 360, "height": 95, "label": "大模型参数权重（几十到几百 GB）", "color": "green" },
-            { "id": "vram_kv", "type": "rectangle", "x": 800, "y": 335, "width": 360, "height": 95, "label": "KV Cache 键值缓存草稿本", "color": "orange" }
-          ]
-        },
-        {
-          "at": "细水管PCIe",
-          "add": [
-            { "id": "pcie_arr", "type": "arrow", "from": "ram_box", "to": "vram_box", "label": "PCIe 细水管（几十 GB/s）", "color": "red" }
-          ]
-        },
-        {
-          "at": "几十倍",
-          "send": { "along": "pcie_arr", "color": "red" }
-        }
+        { "at": "几十 GB", "send": { "along": "m_pcie", "color": "red" } }
       ]
     },
     {
-      "say": "所以整套模型权重和键值缓存，必须全部装进显卡显存里，装不下就会显存溢出报错，或者速度瞬间雪崩。",
-      "pause": 0.4,
-      "do": [
-        { "at": "模型权重", "pulse": "vram_w" },
-        { "at": "键值缓存", "pulse": "vram_kv" },
-        { "at": "显存溢出", "add": { "id": "oom_note", "type": "text", "x": 640, "y": 520, "textAlign": "center", "fontSize": 20, "text": "塞不下显存 = OOM 显存溢出崩溃，或反复走细水管拖垮速度", "color": "red" } }
-      ]
-    },
-    {
-      "say": "真正卡死吐字速度的，是紧贴显卡的高带宽显存HBM。把它想象成一条超宽传送带，往万核教室里搬运整本几百GB的模型书。",
+      "say": "要是每次算都顺着细水管去主板搬几百 GB 的模型参数，黄花菜都凉了。所以显卡必须在自己旁边紧贴着焊一个大仓库，叫显存 VRAM，把整本几百 GB 的模型书全塞进去！",
       "pause": 0.3,
       "do": [
+        { "at": "大仓库", "remove": ["m_pcie"] },
         {
-          "at": "高带宽显存",
-          "remove": ["t2", "ram_box", "ram_t", "ram_s", "vram_box", "vram_t", "vram_w", "vram_kv", "pcie_arr", "oom_note"]
-        },
-        {
-          "at": "高带宽显存",
+          "at": "大仓库",
           "add": [
-            { "id": "t3", "type": "text", "x": 640, "y": 32, "textAlign": "center", "fontSize": 28, "text": "算力受限 vs 显存带宽受限：一条传送带看透", "color": "black" },
-            { "id": "hbm_box", "type": "rectangle", "x": 90, "y": 150, "width": 270, "height": 220, "color": "violet" },
-            { "id": "hbm_t", "type": "text", "x": 225, "y": 195, "textAlign": "center", "fontSize": 22, "text": "HBM 高带宽显存", "color": "violet" },
-            { "id": "hbm_s", "type": "text", "x": 225, "y": 255, "textAlign": "center", "fontSize": 18, "text": "存放几百 GB 模型书\n（3000+ GB/s）", "color": "gray" },
-            { "id": "core_box", "type": "rectangle", "x": 860, "y": 150, "width": 330, "height": 220, "color": "teal" },
-            { "id": "core_t", "type": "text", "x": 1025, "y": 195, "textAlign": "center", "fontSize": 22, "text": "GPU 万核计算教室", "color": "teal" },
-            { "id": "core_s", "type": "text", "x": 1025, "y": 255, "textAlign": "center", "fontSize": 18, "text": "Tensor Core 张量核心\n全速做矩阵乘法", "color": "gray" }
+            { "id": "m_vram", "type": "rectangle", "x": 510, "y": 140, "width": 310, "height": 330, "color": "violet" },
+            { "id": "m_vt", "type": "text", "x": 665, "y": 165, "textAlign": "center", "fontSize": 22, "text": "显卡专属显存 VRAM", "color": "violet" },
+            { "id": "m_book", "type": "rectangle", "x": 555, "y": 230, "width": 220, "height": 190, "label": "整本模型书\n几百 GB 参数", "color": "orange" },
+            { "id": "m_pcie2", "type": "arrow", "from": "m_ram", "to": "m_vram", "label": "细水管 PCIe", "color": "gray" }
           ]
         },
-        {
-          "at": "超宽传送带",
-          "add": [
-            { "id": "belt", "type": "arrow", "from": "hbm_box", "to": "core_box", "label": "超级传送带（显存带宽）", "color": "blue" }
-          ]
-        },
-        {
-          "at": "模型书",
-          "send": { "along": "belt", "color": "blue" }
-        }
+        { "at": "塞进去", "pulse": "m_book" }
       ]
     },
     {
-      "say": "预填充阶段Prefill，传送带只搬一趟书，上万核心同时给十万个字一起算，拼的是算力够不够快。",
+      "say": "而在几十万一张的顶级 AI 显卡里，仓库到教室之间，修了一条 32 车道高速公路级别的超级传送带，叫高带宽显存 HBM，每秒能搬三千多 GB！",
       "pause": 0.3,
       "do": [
+        { "at": "超级传送带", "remove": ["s10_t", "m_ram", "m_pcie2"] },
+        { "at": "超级传送带", "update": [{ "id": "m_vram", "dx": -400, "dy": 0 }, { "id": "m_vt", "dx": -400, "dy": 0 }, { "id": "m_book", "dx": -400, "dy": 0 }] },
         {
-          "at": "Prefill",
-          "add": { "id": "pf_card", "type": "rectangle", "x": 90, "y": 420, "width": 520, "height": 150, "label": "阶段一 Prefill 预填充（算力受限）\n搬 1 趟书，同时算 10 万字 → 算盘全速狂飙", "color": "green" }
+          "at": "超级传送带",
+          "add": [
+            { "id": "s12_t", "type": "text", "x": 640, "y": 34, "textAlign": "center", "fontSize": 28, "text": "看懂这条传送带，就看懂了大模型快慢的生死线", "color": "black" },
+            { "id": "hbm_belt", "type": "arrow", "from": "m_vram", "to": "m_gpu", "label": "HBM 超级传送带（3000+ GB/s）", "color": "blue" }
+          ]
         },
-        { "at": "一趟书", "send": { "along": "belt", "color": "green" } },
-        { "at": "算力", "pulse": "core_box" }
+        { "at": "三千多 GB", "send": { "along": "hbm_belt", "color": "blue" } }
       ]
     },
     {
-      "say": "但解码阶段Decode是一个字一个字往外蹦。每吐一个新字，都要把几百GB的书重搬一遍，算盘瞬间算完，全员发呆等传送带！",
+      "say": "好，最精彩的对决来了！当你丢给大模型一篇十万字的长文档，第一阶段叫预填充 Prefill：传送带只搬一趟模型书，上万核心拿同一本书，同时帮这十万字一起算！算盘全速狂飙，拼的是算力。",
       "pause": 0.4,
       "do": [
-        {
-          "at": "Decode",
-          "add": { "id": "dc_card", "type": "rectangle", "x": 670, "y": 420, "width": 520, "height": 150, "label": "阶段二 Decode 逐字解码（带宽受限）\n每吐 1 个字重搬几百 GB 书 → 全员干等传送带", "color": "red" }
-        },
-        { "at": "重搬一遍", "send": { "along": "belt", "color": "red" } },
-        { "at": "等传送带", "point": "belt" }
+        { "at": "Prefill", "add": { "id": "b_pf", "type": "rectangle", "x": 110, "y": 500, "width": 490, "height": 90, "label": "读提问（Prefill）：搬 1 趟书算 10 万字 → 拼算力", "color": "green" } },
+        { "at": "搬一趟", "send": { "along": "hbm_belt", "color": "green" } },
+        { "at": "全速狂飙", "update": { "id": "m_gpu", "color": "green", "label": "GPU 万核计算教室\n全速冒烟狂飙！" } },
+        { "at": "全速狂飙", "pulse": "m_gpu" }
       ]
     },
     {
-      "say": "想透了传送带，两大提速黑科技一秒就懂：4比特量化把书压薄四倍，搬运快四倍；批处理让一趟传送带顺手帮三十二个人各算一字。",
+      "say": "可一旦开始回答你，画风瞬间大变！大模型吐字只能一个字一个字往外接龙，没写出前一个字，根本猜不出下一个字。",
+      "pause": 0.3,
+      "do": [
+        { "at": "一个字", "add": { "id": "tok1", "type": "rectangle", "x": 895, "y": 100, "width": 58, "height": 54, "label": "今", "color": "orange" } },
+        { "at": "往外接龙", "add": { "id": "tok2", "type": "rectangle", "x": 968, "y": 100, "width": 58, "height": 54, "label": "天", "color": "orange" } },
+        { "at": "下一个字", "add": { "id": "tok3", "type": "rectangle", "x": 1041, "y": 100, "width": 58, "height": 54, "label": "天", "color": "orange" } },
+        { "at": "下一个字", "add": { "id": "tok4", "type": "rectangle", "x": 1114, "y": 100, "width": 58, "height": 54, "label": "气", "color": "orange" } }
+      ]
+    },
+    {
+      "say": "惨剧发生了：为了吐出区区一个新字，传送带都得把几百 GB 的整本模型书重搬一遍！上万核心 0.1 毫秒就瞬间算完，然后全员托腮发呆，干等下一趟传送带！瓶颈根本不在算盘，全卡在显存带宽！",
+      "pause": 0.5,
+      "do": [
+        { "at": "重搬一遍", "send": { "along": "hbm_belt", "color": "red" } },
+        { "at": "全员托腮发呆", "update": { "id": "m_gpu", "color": "gray", "label": "GPU 万核计算教室\n0.1ms 算完 → 集体发呆等搬书" } },
+        { "at": "干等", "send": { "along": "hbm_belt", "color": "red" } },
+        { "at": "显存带宽", "add": { "id": "b_dc", "type": "rectangle", "x": 680, "y": 500, "width": 500, "height": 90, "label": "吐回答（Decode）：每吐 1 字重搬整本书 → 卡带宽", "color": "red" } },
+        { "at": "显存带宽", "point": "hbm_belt" }
+      ]
+    },
+    {
+      "say": "想透了这条传送带，两个 AI 圈黑科技你三秒就能悟透！4 比特量化，就是把模型书压薄四倍，传送带轻了四倍，吐字立刻提速；批处理，则是搬一趟书顺手帮三十二个用户各算一字，平摊带宽！",
+      "pause": 0.5,
+      "do": [
+        { "at": "压薄四倍", "update": { "id": "m_book", "height": 64, "y": 300, "label": "4-bit 量化（薄 4 倍）", "color": "blue" } },
+        { "at": "提速", "send": { "along": "hbm_belt", "color": "blue" } },
+        { "at": "三十二个用户", "update": { "id": "m_gpu", "color": "teal", "label": "Batching 批处理\n1 趟书同时算 32 人" } },
+        { "at": "平摊带宽", "pulse": "m_gpu" }
+      ]
+    },
+    {
+      "say": "顺带你也看懂了大内存 Mac 为什么能本地跑大模型：苹果芯片把 CPU 和 GPU 焊在同一块大内存旁边，直接拆掉了那根细水管；只是带宽离数据中心显卡集群还有差距。",
       "pause": 0.4,
       "do": [
+        { "at": "苹果芯片", "remove": ["s12_t", "m_vram", "m_vt", "m_book", "m_gpu", "hbm_belt", "b_pf", "b_dc", "tok1", "tok2", "tok3", "tok4"] },
         {
-          "at": "4比特量化",
-          "update": { "id": "pf_card", "label": "提速法 1：4-bit 量化（把书压薄 4 倍）\n每趟搬运重量少 4 倍 → 吐字直接提速", "color": "blue" }
+          "at": "苹果芯片",
+          "add": [
+            { "id": "s17_t", "type": "text", "x": 640, "y": 36, "textAlign": "center", "fontSize": 28, "text": "那苹果 Mac 电脑为什么也能本地跑大模型？", "color": "black" },
+            { "id": "mac_c", "type": "rectangle", "x": 200, "y": 140, "width": 880, "height": 370, "color": "violet" },
+            { "id": "mac_ht", "type": "text", "x": 640, "y": 168, "textAlign": "center", "fontSize": 24, "text": "Apple Silicon 统一内存架构（拆掉细水管！）", "color": "violet" },
+            { "id": "mac_cpu", "type": "rectangle", "x": 250, "y": 235, "width": 230, "height": 115, "label": "CPU", "color": "blue" },
+            { "id": "mac_gpu", "type": "rectangle", "x": 800, "y": 235, "width": 230, "height": 115, "label": "GPU", "color": "teal" },
+            { "id": "mac_mem", "type": "rectangle", "x": 250, "y": 385, "width": 780, "height": 90, "label": "共用同一块大内存（64GB / 128GB 整块装下模型）", "color": "orange" }
+          ]
         },
-        { "at": "搬运快四倍", "send": { "along": "belt", "color": "blue" } },
-        {
-          "at": "批处理",
-          "update": { "id": "dc_card", "label": "提速法 2：Batching 批处理\n搬 1 趟书同时给 32 个用户算 1 字 → 平摊带宽", "color": "orange" }
-        },
-        { "at": "三十二个人", "pulse": "dc_card" }
+        { "at": "拆掉了", "pulse": "mac_mem" }
       ]
     },
     {
-      "say": "最后落回实战：Mac靠统一内存拆掉细水管，适合本地跑大模型；而线上Agent永远是CPU总控调度，加上GPU重算力引擎的黄金搭档。",
+      "say": "所以 CPU 会被淘汰吗？绝不会！在真实的 AI 系统里，CPU 当总指挥管逻辑、调工具、跑系统；GPU 当重算力引擎靠万核与超宽显存狂飙矩阵——这对黄金搭档，就是 AI 时代的硬件密码！",
       "pause": 0.6,
       "do": [
+        { "at": "绝不会", "remove": ["s17_t", "mac_c", "mac_ht", "mac_cpu", "mac_gpu", "mac_mem"] },
         {
-          "at": "落回实战",
-          "remove": ["t3", "hbm_box", "hbm_t", "hbm_s", "core_box", "core_t", "core_s", "belt", "pf_card", "dc_card"]
-        },
-        {
-          "at": "Mac",
+          "at": "绝不会",
           "add": [
-            { "id": "t4", "type": "text", "x": 640, "y": 36, "textAlign": "center", "fontSize": 28, "text": "落地总结：CPU 不会过时，而是黄金搭档", "color": "black" },
-            { "id": "mac_box", "type": "rectangle", "x": 90, "y": 110, "width": 1100, "height": 115, "label": "Mac Apple Silicon 统一内存架构：CPU 与 GPU 共用大内存，拆掉 PCIe 细水管，适合本机跑大模型", "color": "violet" }
+            { "id": "s18_t", "type": "text", "x": 640, "y": 42, "textAlign": "center", "fontSize": 30, "text": "AI 时代的硬件密码：黄金搭档，缺一不可", "color": "black" },
+            { "id": "f_cpu", "type": "rectangle", "x": 110, "y": 165, "width": 390, "height": 340, "color": "blue" },
+            { "id": "f_ct", "type": "text", "x": 305, "y": 205, "textAlign": "center", "fontSize": 26, "text": "CPU · 总指挥", "color": "blue" },
+            { "id": "f_cb", "type": "text", "x": 305, "y": 290, "textAlign": "center", "fontSize": 21, "text": "复杂逻辑与系统调度\n工具调用、代码编译\n安全沙箱与网络交互", "color": "black" },
+            { "id": "f_gpu", "type": "rectangle", "x": 780, "y": 165, "width": 390, "height": 340, "color": "teal" },
+            { "id": "f_gt", "type": "text", "x": 975, "y": 205, "textAlign": "center", "fontSize": 26, "text": "GPU · 算力引擎", "color": "teal" },
+            { "id": "f_gb", "type": "text", "x": 975, "y": 290, "textAlign": "center", "fontSize": 21, "text": "上万核心并行矩阵乘法\n超宽显存传送带\n模型推理与高并发批处理", "color": "black" },
+            { "id": "f_arr", "type": "arrow", "from": "f_cpu", "to": "f_gpu", "label": "黄金搭档", "color": "green", "startArrowhead": "arrow", "endArrowhead": "arrow" }
           ]
         },
-        {
-          "at": "CPU总控",
-          "add": [
-            { "id": "ag_cpu", "type": "rectangle", "x": 90, "y": 285, "width": 420, "height": 250, "color": "blue" },
-            { "id": "ag_cpu_t", "type": "text", "x": 300, "y": 318, "textAlign": "center", "fontSize": 22, "text": "CPU：Agent 总指挥", "color": "blue" },
-            { "id": "ag_cpu_b", "type": "text", "x": 300, "y": 375, "textAlign": "center", "fontSize": 18, "text": "工具调用与 JSON 解析\nShell 命令与原生工程编译\n原子锁池、安全沙箱与网络 I/O", "color": "black" }
-          ]
-        },
-        {
-          "at": "GPU重算力",
-          "add": [
-            { "id": "ag_gpu", "type": "rectangle", "x": 770, "y": 285, "width": 420, "height": 250, "color": "teal" },
-            { "id": "ag_gpu_t", "type": "text", "x": 980, "y": 318, "textAlign": "center", "fontSize": 22, "text": "GPU：重算力引擎", "color": "teal" },
-            { "id": "ag_gpu_b", "type": "text", "x": 980, "y": 385, "textAlign": "center", "fontSize": 18, "text": "大语言模型 Token 推理\nEmbedding 向量计算\n高并发批处理与前缀缓存复用", "color": "black" }
-          ]
-        },
-        {
-          "at": "黄金搭档",
-          "add": [
-            { "id": "collab", "type": "arrow", "from": "ag_cpu", "to": "ag_gpu", "label": "协同闭环", "color": "green", "startArrowhead": "arrow", "endArrowhead": "arrow" }
-          ]
-        },
-        {
-          "at": "黄金搭档",
-          "send": { "along": "collab", "color": "green" }
-        }
+        { "at": "黄金搭档", "send": { "along": "f_arr", "color": "green" } },
+        { "at": "硬件密码", "pulse": ["f_cpu", "f_gpu"] }
       ]
     }
   ]
