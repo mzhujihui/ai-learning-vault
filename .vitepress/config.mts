@@ -111,6 +111,12 @@ export default defineConfig({
   cleanUrls: true,
   srcExclude: ['README.md', 'videos/**'],
   ignoreDeadLinks: [/^\/local-videos\//, /^\/local-demos\//],
+  markdown: {
+    theme: {
+      light: 'vitesse-light',
+      dark: 'vitesse-dark',
+    },
+  },
   themeConfig: {
     siteTitle: 'Vault',
     nav: [

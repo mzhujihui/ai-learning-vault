@@ -56,8 +56,13 @@
   --vp-local-nav-bg-color: rgba(246, 244, 238, 0.9);
   --vp-code-bg: rgba(152, 102, 68, 0.09);
   --vp-code-color: var(--copper-deep);
-  --vp-code-block-bg: #22211d;
-  --vp-code-copy-code-bg: rgba(255, 255, 255, 0.08);
+  --vp-code-block-bg: #eeeae0;
+  --vp-code-tab-bg: #e8e3d8;
+  --vp-code-lang-color: var(--muted);
+  --vp-code-copy-code-bg: rgba(38, 36, 31, 0.055);
+  --vp-code-copy-code-hover-bg: rgba(38, 36, 31, 0.1);
+  --vp-code-copy-code-border-color: var(--rule);
+  --vp-code-copy-code-hover-border-color: var(--copper);
 
   --vp-button-brand-bg: var(--ink);
   --vp-button-brand-text: var(--paper);
@@ -98,7 +103,13 @@
   --vp-local-nav-bg-color: rgba(24, 24, 22, 0.9);
   --vp-code-bg: rgba(198, 151, 116, 0.14);
   --vp-code-color: #dfba9d;
-  --vp-code-block-bg: #11110f;
+  --vp-code-block-bg: #121210;
+  --vp-code-tab-bg: #1a1916;
+  --vp-code-lang-color: var(--muted);
+  --vp-code-copy-code-bg: rgba(240, 232, 208, 0.07);
+  --vp-code-copy-code-hover-bg: rgba(240, 232, 208, 0.13);
+  --vp-code-copy-code-border-color: var(--rule);
+  --vp-code-copy-code-hover-border-color: var(--copper);
 
   --vp-button-brand-bg: var(--copper);
   --vp-button-brand-text: #181816;
@@ -330,6 +341,22 @@ body {
 .vp-doc hr {
   border-top: 1px solid var(--rule);
   margin: 34px 0;
+}
+
+/* 代码块精装边框与高对比可读性 */
+.vp-doc div[class*="language-"] {
+  border: 1px solid var(--rule);
+  border-radius: 10px !important;
+  margin: 20px 0 !important;
+}
+
+.vp-doc div[class*="language-"] pre {
+  padding: 20px 0 !important;
+}
+
+.vp-doc div[class*="language-"] code {
+  font-size: 13.8px !important;
+  line-height: 1.72 !important;
 }
 
 /* 影院级视频画框 */
