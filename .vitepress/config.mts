@@ -121,9 +121,9 @@ export default defineConfig({
     siteTitle: 'Vault',
     nav: [
       { text: '研习室首页', link: '/' },
-      { text: '第 1 阶 · 推理与缓存', link: '/notes/01-llm-inference-kv-cache' },
+      { text: '从第 1 阶开始', link: '/notes/01-llm-inference-kv-cache' },
       { text: 'CPU 与 GPU（含视频）', link: '/notes/01b-cpu-vs-gpu-hardware' },
-      { text: '第 2 阶 · Tool Calling', link: '/notes/02-tool-calling-agent-loop' },
+      { text: '第 12 阶 · 后训练', link: '/notes/12-post-training-and-test-time-compute' },
     ],
     sidebar: {
       '/notes/': [

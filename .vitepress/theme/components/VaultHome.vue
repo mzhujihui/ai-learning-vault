@@ -58,7 +58,7 @@ const roadmap: RoadmapItem[] = [
     question: '只会吐字的大模型如何真正调函数、跑命令？为什么挂太多工具反而让它变傻？',
     status: 'done',
     link: '/notes/02-tool-calling-agent-loop',
-    badge: '第 2 阶 · 最新',
+    badge: '第 2 阶',
     readMin: 9,
   },
   {
@@ -67,8 +67,10 @@ const roadmap: RoadmapItem[] = [
     title: '怎么保证输出不乱套：解码采样与受限解码',
     subtitle: 'Temperature / Top-P · Constrained Decoding · 有限状态机',
     question: '结构化输出底层如何锁死 100% 合法 JSON？为什么强锁格式有时会让模型变笨？',
-    status: 'upcoming',
-    badge: '下期预告 · 周五',
+    status: 'done',
+    link: '/notes/03-decoding-and-constrained-outputs',
+    badge: '第 3 阶',
+    readMin: 8,
   },
   {
     code: '04',
@@ -76,7 +78,10 @@ const roadmap: RoadmapItem[] = [
     title: '为什么聊久了会失忆跑偏：上下文腐烂与上下文工程',
     subtitle: 'Context Rot · Lost in the Middle · 压缩 / 卸载 / 子 Agent 隔离',
     question: '明明没超窗口上限，模型为何开始漏指令？不同上下文治理手段各治什么病？',
-    status: 'upcoming',
+    status: 'done',
+    link: '/notes/04-context-rot-and-engineering',
+    badge: '第 4 阶',
+    readMin: 9,
   },
   {
     code: '05',
@@ -84,7 +89,10 @@ const roadmap: RoadmapItem[] = [
     title: '从玩具脚本到生产系统：编排范式与持久化执行',
     subtitle: 'ReAct · Plan-and-Execute · 状态机图 · Durable Execution',
     question: '长任务跑到第 40 步断网或等人工审批 3 天，底层如何做到断点无痛续跑？',
-    status: 'upcoming',
+    status: 'done',
+    link: '/notes/05-orchestration-and-durable-execution',
+    badge: '第 5 阶',
+    readMin: 9,
   },
   {
     code: '06',
@@ -92,7 +100,10 @@ const roadmap: RoadmapItem[] = [
     title: '工具生态协议层：MCP 真实架构与工程取舍',
     subtitle: 'Model Context Protocol vs CLI / OpenAPI 封装',
     question: '什么时候该接 MCP，什么时候直接写 CLI 更好？如何防上下文爆炸与越权？',
-    status: 'upcoming',
+    status: 'done',
+    link: '/notes/06-mcp-architecture-and-tradeoffs',
+    badge: '第 6 阶',
+    readMin: 8,
   },
   {
     code: '07',
@@ -100,7 +111,10 @@ const roadmap: RoadmapItem[] = [
     title: '海量外部资料怎么查准：RAG 与混合检索底座',
     subtitle: 'Embedding · ANN / HNSW · BM25 稀疏检索 · Rerank 精排',
     question: '为什么纯向量检索经常找偏？混合检索 + 精排如何协同兜底？',
-    status: 'upcoming',
+    status: 'done',
+    link: '/notes/07-rag-and-hybrid-retrieval',
+    badge: '第 7 阶',
+    readMin: 10,
   },
   {
     code: '08',
@@ -108,7 +122,10 @@ const roadmap: RoadmapItem[] = [
     title: '如何越用越懂你：Agent 长期记忆分层与防污染',
     subtitle: '工作 / 情景 / 语义 / 程序性记忆 · 冲突消解与遗忘机制',
     question: '记忆越攒越乱、幻觉自我强化怎么防？生产级记忆什么时候该写、什么时候该忘？',
-    status: 'upcoming',
+    status: 'done',
+    link: '/notes/08-agent-memory-architecture',
+    badge: '第 8 阶',
+    readMin: 9,
   },
   {
     code: '09',
@@ -116,7 +133,10 @@ const roadmap: RoadmapItem[] = [
     title: '高阶岗位分水岭：Agent 评测体系（Evals）',
     subtitle: 'Trajectory Evaluation · Pass@k vs Pass^k · LLM-as-a-Judge',
     question: '输出不固定没法写死单测，工业界怎么量化 Agent 的连续稳定性与回归风险？',
-    status: 'upcoming',
+    status: 'done',
+    link: '/notes/09-agent-evals-and-reliability',
+    badge: '第 9 阶',
+    readMin: 10,
   },
   {
     code: '10',
@@ -124,7 +144,10 @@ const roadmap: RoadmapItem[] = [
     title: '成本与延迟的硬账本：TTFT / TPOT 与多级路由',
     subtitle: 'Time To First Token · Time Per Output Token · 缓存与分层路由',
     question: '把底层推理算力账与本机 Token 审计完全对齐，设计最省钱的路由策略。',
-    status: 'upcoming',
+    status: 'done',
+    link: '/notes/10-latency-cost-and-routing',
+    badge: '第 10 阶',
+    readMin: 9,
   },
   {
     code: '11',
@@ -132,7 +155,10 @@ const roadmap: RoadmapItem[] = [
     title: '运行时安全边界：提示词注入攻防与微虚拟机沙箱',
     subtitle: 'Prompt Injection · 最小权限隔离 · Container / MicroVM',
     question: '为什么系统提示词拦不住注入攻击？生产级 Agent 靠哪几道物理防线保命？',
-    status: 'upcoming',
+    status: 'done',
+    link: '/notes/11-security-injection-and-sandbox',
+    badge: '第 11 阶',
+    readMin: 9,
   },
   {
     code: '12',
@@ -140,7 +166,10 @@ const roadmap: RoadmapItem[] = [
     title: '懂模型为什么听话或死拧：后训练与测试时计算',
     subtitle: 'SFT · RLHF · RLVR · Test-Time Compute 推理思考链',
     question: '推理模型的思考链是怎么训出来的？写 Prompt 与设计工具如何顺毛撸？',
-    status: 'upcoming',
+    status: 'done',
+    link: '/notes/12-post-training-and-test-time-compute',
+    badge: '第 12 阶',
+    readMin: 10,
   },
 ]
 
@@ -184,21 +213,21 @@ const filteredItems = computed(() => {
         <div class="vh-meter-stats">
           <span><strong>{{ totalArchived }}</strong> 篇已归档</span>
           <span><strong>{{ totalVideos }}</strong> 条 1080p 白板片</span>
-          <span>周二 / 五 08:30 推进</span>
+          <span>全 12 阶已点亮</span>
         </div>
       </aside>
     </header>
 
     <!-- 聚焦入口：继续学习 & 影院白板 -->
     <section class="vh-focus">
-      <a class="vh-focus-card vh-focus-primary" :href="withBase('/notes/02-tool-calling-agent-loop')">
+      <a class="vh-focus-card vh-focus-primary" :href="withBase('/notes/03-decoding-and-constrained-outputs')">
         <div class="vh-focus-kicker">
-          <span class="vh-pill vh-pill-solid">当前最新 · 第 2 阶</span>
-          <span class="vh-mono">约 9 分钟阅读</span>
+          <span class="vh-pill vh-pill-solid">已全部解锁 · 推荐续读第 3 阶</span>
+          <span class="vh-mono">03 ～ 12 阶全部就绪</span>
         </div>
-        <h2>Agent 怎么“长出手脚”：Tool Calling 与 Agent Loop 全链路</h2>
-        <p>拆解只会续写文字的大模型如何精准触发工具、宿主如何编排执行循环，以及工具膨胀为何击穿前缀缓存。</p>
-        <span class="vh-focus-cta">继续研习 →</span>
+        <h2>怎么保证输出不乱套：Decoding 与 Constrained Decoding</h2>
+        <p>紧接第 2 阶工具调用，拆透 Temperature / Top-P 采样、有限状态机如何锁死 100% 合法 JSON，以及“强锁格式变笨”的物理原因。</p>
+        <span class="vh-focus-cta">继续下一阶 →</span>
       </a>
 
       <a class="vh-focus-card vh-focus-cinema" :href="withBase('/notes/01b-cpu-vs-gpu-hardware')">
@@ -225,7 +254,9 @@ const filteredItems = computed(() => {
               { id: 'all', label: '全部', count: roadmap.length },
               { id: 'done', label: '已点亮', count: totalArchived },
               { id: 'video', label: '含视频', count: totalVideos },
-              { id: 'upcoming', label: '待解锁', count: roadmap.length - totalArchived },
+              ...(roadmap.length - totalArchived > 0
+                ? [{ id: 'upcoming', label: '待解锁', count: roadmap.length - totalArchived }]
+                : []),
             ]"
             :key="tab.id"
             class="vh-filter-btn"
