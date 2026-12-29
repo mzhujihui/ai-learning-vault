@@ -4,6 +4,7 @@ import DefaultTheme from 'vitepress/theme'
 import VaultHome from './components/VaultHome.vue'
 import ReadingChrome from './components/ReadingChrome.vue'
 import QuizCard from './components/QuizCard.vue'
+import WordLookup from './components/WordLookup.vue'
 import './style.css'
 
 export default {
@@ -11,6 +12,7 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'doc-before': () => h(ReadingChrome),
+      'layout-bottom': () => h(WordLookup),
     })
   },
   enhanceApp({ app }) {
