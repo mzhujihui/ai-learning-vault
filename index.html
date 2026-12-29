@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Learning Vault · 记辉私密学习档案馆</title>
+  <style>
+    :root { --bg:#faf8f5; --card:#fff; --ink:#1f1d1a; --muted:#6e685f; --line:#e7e1d8; --accent:#9a5b2c; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#161513; --card:#1f1d1a; --ink:#ede9e2; --muted:#9f978c; --line:#302c27; --accent:#d6935c; }
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+    main { max-width:860px; margin:0 auto; padding:48px 20px 80px; }
+    h1 { font-size:28px; margin:0 0 8px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); margin:0 0 32px; font-size:15px; }
+    h2 { font-size:15px; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin:32px 0 12px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+    .grid { display:grid; gap:12px; }
+    .card { display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; transition:border-color .15s, transform .15s; }
+    .card:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .title { font-weight:600; font-size:16px; margin:0 0 4px; }
+    .meta { font-size:13px; color:var(--muted); }
+    .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:99px; border:1px solid var(--line); color:var(--accent); margin-right:8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AI Learning Vault</h1>
+    <p class="sub">记辉个人私密学习档案馆 · Agent 底层原理 12 阶系统主线（笔记 / 交互实验室 / Drawcast 白板脚本）</p>
+
+    <h2>原理笔记（Notes）</h2>
+    <div class="grid">
+      <a class="card" href="./notes/00-calm-theorem.md">
+        <div class="title"><span class="tag">热身</span>为什么有的并发天生不用加锁？——从订奶茶看懂 CALM 定理</div>
+        <div class="meta">2026-12-27 · 分布式一致性 / 逻辑单调性 / 原子锁池与游标防吞</div>
+      </a>
+      <a class="card" href="./notes/01-llm-inference-kv-cache.md">
+        <div class="title"><span class="tag">第 1 阶</span>大模型推理的物理真相：Prefill / Decode、KV Cache 与 Prefix Caching</div>
+        <div class="meta">2026-12-27 · 失忆专家 / 算力受限 vs 显存带宽受限 / 前缀缓存铁律</div>
+      </a>
+      <a class="card" href="./notes/01b-cpu-vs-gpu-hardware.md">
+        <div class="title"><span class="tag">第 1 阶补课</span>彻底想透 CPU 与 GPU：为什么大模型偏偏离不开显卡？</div>
+        <div class="meta">2026-12-29 · 8 核博士生 vs 万核小学生 / RAM・VRAM・HBM 传送带 / Mac 统一内存</div>
+      </a>
+      <a class="card" href="./notes/02-tool-calling-agent-loop.md">
+        <div class="title"><span class="tag">第 2 阶</span>Agent 怎么“长出手脚”：Tool Calling 与 Agent Loop 底层全链路</div>
+        <div class="meta">2026-12-29 · 工具调用协议 / 宿主执行循环 / 工具膨胀与前缀缓存</div>
+      </a>
+    </div>
+
+    <h2>白板视频脚本与成片（Videos）</h2>
+    <div class="grid">
+      <a class="card" href="./videos/01b-cpu-vs-gpu.drawcast.json">
+        <div class="title"><span class="tag">Drawcast 2.0</span>彻底想透 CPU 与 GPU：为什么大模型偏偏离不开显卡？</div>
+        <div class="meta">2026-12-29 · 白板脚本源码（本地成片位于 videos/out/01b-cpu-vs-gpu.mp4，不入 Git）</div>
+      </a>
+    </div>
+
+    <h2>可交互原理实验室（Demos）</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="title"><span class="tag">待添加</span>后续随时回复「做个交互页」自动归档至 demos/</div>
+        <div class="meta">零构建单文件 HTML，双击浏览器直接互动体验</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
