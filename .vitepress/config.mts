@@ -46,6 +46,7 @@ function scanDemosSidebar(): DefaultTheme.SidebarItem[] {
 }
 
 function localAssetsPlugin() {
+  const BASE_PREFIX = '/ai-learning-vault'
   const serveRangeFile = (req: any, res: any, filePath: string, contentType: string) => {
     const stat = fs.statSync(filePath)
     const range = req.headers.range
@@ -74,7 +75,10 @@ function localAssetsPlugin() {
     name: 'vault-local-assets',
     configureServer(server: any) {
       server.middlewares.use((req: any, res: any, next: any) => {
-        const urlPath = (req.url || '').split('?')[0]
+        let urlPath = (req.url || '').split('?')[0]
+        if (urlPath.startsWith(BASE_PREFIX + '/')) {
+          urlPath = urlPath.slice(BASE_PREFIX.length)
+        }
         if (urlPath.startsWith('/local-videos/')) {
           const rel = decodeURIComponent(urlPath.slice('/local-videos/'.length))
           const target = path.resolve(LOCAL_VIDEOS_DIR, rel)
@@ -99,10 +103,11 @@ function localAssetsPlugin() {
 const demoItems = scanDemosSidebar()
 
 export default defineConfig({
+  base: '/ai-learning-vault/',
   lang: 'zh-CN',
   title: 'Vault',
   titleTemplate: ':title · AI Learning Vault',
-  description: '记辉个人私密 AI 与 Agent 底层原理学习档案馆',
+  description: 'AI 辅助共建的个人 Agent 底层原理 12 阶系统研习笔记',
   cleanUrls: true,
   srcExclude: ['README.md', 'videos/**'],
   ignoreDeadLinks: [/^\/local-videos\//, /^\/local-demos\//],

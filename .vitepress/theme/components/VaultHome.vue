@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { withBase } from 'vitepress'
 
 interface RoadmapItem {
   code: string
@@ -165,10 +166,10 @@ const filteredItems = computed(() => {
     <!-- 顶层编辑部抬头 + 进度仪 -->
     <header class="vh-mast">
       <div class="vh-mast-left">
-        <p class="vh-eyebrow">PRIVATE STUDY · AGENT FUNDAMENTALS</p>
+        <p class="vh-eyebrow">STUDY NOTES · AI-ASSISTED AGENT FUNDAMENTALS</p>
         <h1 class="vh-title">Agent 底层原理研习室<span class="vh-dot">.</span></h1>
         <p class="vh-lead">
-          从一知半解到彻底想透——用生活推演打通底层物理因果，再焊回真实多 Agent 工程实战。
+          AI 辅助共建的 12 阶个人研习笔记——用生活推演打通底层物理因果，再焊回真实多 Agent 工程实战。
         </p>
       </div>
 
@@ -190,7 +191,7 @@ const filteredItems = computed(() => {
 
     <!-- 聚焦入口：继续学习 & 影院白板 -->
     <section class="vh-focus">
-      <a class="vh-focus-card vh-focus-primary" href="/notes/02-tool-calling-agent-loop">
+      <a class="vh-focus-card vh-focus-primary" :href="withBase('/notes/02-tool-calling-agent-loop')">
         <div class="vh-focus-kicker">
           <span class="vh-pill vh-pill-solid">当前最新 · 第 2 阶</span>
           <span class="vh-mono">约 9 分钟阅读</span>
@@ -200,7 +201,7 @@ const filteredItems = computed(() => {
         <span class="vh-focus-cta">继续研习 →</span>
       </a>
 
-      <a class="vh-focus-card vh-focus-cinema" href="/notes/01b-cpu-vs-gpu-hardware">
+      <a class="vh-focus-card vh-focus-cinema" :href="withBase('/notes/01b-cpu-vs-gpu-hardware')">
         <div class="vh-focus-kicker">
           <span class="vh-pill vh-pill-copper">🎬 含 4m40s 1080p 白板视频</span>
           <span class="vh-mono">硬件地基补课</span>
@@ -241,7 +242,7 @@ const filteredItems = computed(() => {
           :is="item.link ? 'a' : 'div'"
           v-for="item in filteredItems"
           :key="item.code"
-          :href="item.link"
+          :href="item.link ? withBase(item.link) : undefined"
           class="vh-card"
           :class="item.status === 'done' ? 'is-done' : 'is-upcoming'"
         >

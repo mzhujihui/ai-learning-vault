@@ -5,6 +5,7 @@ import VaultHome from './components/VaultHome.vue'
 import ReadingChrome from './components/ReadingChrome.vue'
 import QuizCard from './components/QuizCard.vue'
 import WordLookup from './components/WordLookup.vue'
+import VaultCinema from './components/VaultCinema.vue'
 import './style.css'
 
 export default {
@@ -18,5 +19,6 @@ export default {
   enhanceApp({ app }) {
     app.component('VaultHome', VaultHome)
     app.component('QuizCard', QuizCard)
+    app.component('VaultCinema', VaultCinema)
   },
 } satisfies Theme

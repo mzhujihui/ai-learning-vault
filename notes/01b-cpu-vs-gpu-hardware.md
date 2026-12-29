@@ -10,17 +10,12 @@ hasVideo: true
 
 - **配套白板视频脚本**：`videos/01b-cpu-vs-gpu.drawcast.json`
 
-<div class="vault-cinema">
-  <div class="vault-cinema-bar">
-    <span class="vault-cinema-title"><span class="vault-cinema-dot"></span>Drawcast 白板动画 · 为什么 AI 时代全世界疯抢“游戏显卡”？</span>
-    <span class="vault-cinema-meta">1080P · 04:40 · 中文配音</span>
-  </div>
-  <video controls preload="metadata" :src="'/local-videos/01b-cpu-vs-gpu.mp4'">
-    当前浏览器不支持 video 标签，请直接打开本地文件 videos/out/01b-cpu-vs-gpu.mp4。
-  </video>
-</div>
-
-> 若在未渲染过视频的新设备上打开，可执行全局 `drawcast-video` Skill 从 `videos/01b-cpu-vs-gpu.drawcast.json` 一键重渲至 `videos/out/01b-cpu-vs-gpu.mp4`。
+<VaultCinema
+  title="Drawcast 白板动画 · 为什么 AI 时代全世界疯抢“游戏显卡”？"
+  meta="1080P · 04:40 · 中文配音"
+  file="01b-cpu-vs-gpu.mp4"
+  script-path="videos/01b-cpu-vs-gpu.drawcast.json"
+/>
 
 ## 1. 同一笔硅片预算，两种完全相反的雇人策略
 
