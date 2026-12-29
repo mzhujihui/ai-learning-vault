@@ -55,7 +55,7 @@ const roadmap: RoadmapItem[] = [
     group: 'B · 执行循环与协议',
     title: 'Agent 怎么“长出手脚”：Tool Calling 与执行循环',
     subtitle: 'Tool Calling · Agent Loop · Schema 注入与工具膨胀',
-    question: '只会吐字的大模型如何真正调函数、跑命令？为什么挂太多工具反而让它变傻？',
+    question: '不能直接操作系统的模型如何真正调函数、跑命令？为什么挂太多工具反而让它变傻？',
     status: 'done',
     link: '/notes/02-tool-calling-agent-loop',
     badge: '第 2 阶',
