@@ -1,3 +1,10 @@
+---
+stage: 第 1 阶 · 推理与缓存
+shortTitle: 01 · 大模型推理与 KV Cache
+date: 2026-12-27
+readTime: 7
+---
+
 # 第 1 阶｜大模型推理的物理真相：Prefill / Decode、KV Cache 与 Prefix Caching
 
 - **日期**：2026-12-27
@@ -38,3 +45,21 @@
 ## 5. 一手延伸
 - Anthropic 官方 Prompt Caching 解读：https://claude.com/resources/articles/prompt-caching
 - vLLM / PagedAttention 原论文（SOSP 2023）：https://arxiv.org/abs/2309.06180
+
+## 6. 核心自测检验
+
+<QuizCard number="#1" question="每次调模型 API 发送 4 块内容：① 固定系统规则；② 15 个工具说明书；③ 实时变化的 Git 分支与精确到秒的时间；④ 过去 20 轮对话历史。为了最大化命中 Prefix Caching，从前到后应怎么排？如果把 ③ 放 ① 后面会怎样？">
+
+**答案：最优顺序为 `① → ② → ④ → ③`**（绝对静态放最前，每轮必变的动态信息放最后）。
+
+如果把每秒变化的 ③ 塞在 ① 后面，从 ③ 往后的 ② 和 ④ 全部前缀失配，整本历史 **KV Cache（键值缓存）** 瞬间失效，每轮都被迫全价重算 Prefill。
+
+</QuizCard>
+
+<QuizCard number="#2" question="开发者在第 15 轮为了省 Token，删掉了开头 3 个没用过的工具，并把第 3 轮旧日志原地替换成“（已省略）”。这一轮是省钱了还是反而亏大了？">
+
+**答案：反而亏大了。**
+
+因为 Prefix Caching 按**从第 1 个 Token 逐字比对前缀**生效；删掉开头的工具定义或原地改动第 3 轮历史，会从改动点之后把整段缓存全部击穿归零，省下几百 Token 却被迫全价重算后面数万个历史 Token。
+
+</QuizCard>

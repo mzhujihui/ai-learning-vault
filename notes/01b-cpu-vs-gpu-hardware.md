@@ -1,18 +1,26 @@
+---
+stage: 第 1 阶补课 · 硬件地基
+shortTitle: 01B · CPU 与 GPU（含视频）
+date: 2026-12-29
+readTime: 8
+hasVideo: true
+---
+
 # 第 1 阶前置补课｜彻底想透 CPU 与 GPU：为什么大模型偏偏离不开显卡？
 
-- **日期**：2026-12-29
-- **类别**：第 1 阶硬件地基补课
 - **配套白板视频脚本**：`videos/01b-cpu-vs-gpu.drawcast.json`
 
-## 🎬 配套 Drawcast 白板动画（1080p 中文配音）
+<div class="vault-cinema">
+  <div class="vault-cinema-bar">
+    <span class="vault-cinema-title"><span class="vault-cinema-dot"></span>Drawcast 白板动画 · 为什么 AI 时代全世界疯抢“游戏显卡”？</span>
+    <span class="vault-cinema-meta">1080P · 04:40 · 中文配音</span>
+  </div>
+  <video controls preload="metadata" :src="'/local-videos/01b-cpu-vs-gpu.mp4'">
+    当前浏览器不支持 video 标签，请直接打开本地文件 videos/out/01b-cpu-vs-gpu.mp4。
+  </video>
+</div>
 
-<video controls preload="metadata" style="width: 100%; border-radius: 10px; margin: 12px 0; background: #faf8f5;" :src="'/local-videos/01b-cpu-vs-gpu.mp4'">
-  当前浏览器不支持 video 标签，请直接打开本地文件 `videos/out/01b-cpu-vs-gpu.mp4`。
-</video>
-
-> 若在本机尚未渲染视频，可执行 `drawcast-video` Skill 从 `videos/01b-cpu-vs-gpu.drawcast.json` 一键重渲至 `videos/out/01b-cpu-vs-gpu.mp4`。
-
----
+> 若在未渲染过视频的新设备上打开，可执行全局 `drawcast-video` Skill 从 `videos/01b-cpu-vs-gpu.drawcast.json` 一键重渲至 `videos/out/01b-cpu-vs-gpu.mp4`。
 
 ## 1. 同一笔硅片预算，两种完全相反的雇人策略
 
@@ -50,3 +58,19 @@ GPU 专司 Token 推理与向量计算；CPU 负责 Orca 调度、工具调用�
 ## 6. 一手延伸
 - NVIDIA 官方 CPU vs GPU 对比：https://blogs.nvidia.com/blog/whats-the-difference-between-a-cpu-and-a-gpu/
 - Horace He 经典性能原理文 *Making Deep Learning Go Brrrr From First Principles*：https://horace.io/brrr_intro.html
+
+## 7. 核心自测检验
+
+<QuizCard number="#1" question="一张新显卡算力翻倍、但显存带宽完全没变，用来跑单用户本地大模型聊天。在 Prefill（读完超长输入等第 1 个字）和 Decode（逐字往外蹦）两个阶段里，哪个会明显变快，哪个几乎没变化？">
+
+**答案：Prefill 明显变快，Decode 几乎感觉不到提速。**
+
+Prefill 搬一趟权重给所有输入 Token 并行算，属于**算力受限**；而单用户 Decode 每吐 1 个字都要重搬整本权重，核心大部分时间都在发呆等传送带，属于**显存带宽受限**。
+
+</QuizCard>
+
+<QuizCard number="#2" question="为什么把 70B 大模型从 16-bit 量化压成 4-bit 后，不仅原本装不下的显卡装得下了，单用户吐字速度也会明显变快？">
+
+**答案：模型权重体积缩小了 4 倍，显存传送带每吐 1 个字需要搬运的数据量也同步少了 4 倍**，直接大幅缓解了 Decode 阶段的显存带宽瓶颈。
+
+</QuizCard>

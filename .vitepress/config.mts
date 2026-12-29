@@ -10,8 +10,13 @@ const DEMOS_DIR = path.join(ROOT_DIR, 'demos')
 
 function extractTitle(filePath: string, fallback: string): string {
   const raw = fs.readFileSync(filePath, 'utf-8')
+  const fmShort = raw.match(/^shortTitle:\s*(.+)$/m)
+  if (fmShort) return fmShort[1].trim().replace(/^['"]|['"]$/g, '')
   const match = raw.match(/^#\s+(.+)$/m)
-  return match ? match[1].trim() : fallback
+  if (!match) return fallback
+  const full = match[1].trim()
+  const colonIdx = full.indexOf('：')
+  return colonIdx > 0 && full.length > 22 ? full.slice(0, colonIdx) : full
 }
 
 function scanNotesSidebar(): DefaultTheme.SidebarItem[] {
@@ -95,26 +100,31 @@ const demoItems = scanDemosSidebar()
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'AI Learning Vault',
+  title: 'Vault',
+  titleTemplate: ':title · AI Learning Vault',
   description: '记辉个人私密 AI 与 Agent 底层原理学习档案馆',
   cleanUrls: true,
   srcExclude: ['README.md', 'videos/**'],
   ignoreDeadLinks: [/^\/local-videos\//, /^\/local-demos\//],
   themeConfig: {
+    siteTitle: 'Vault',
     nav: [
-      { text: '首页', link: '/' },
-      { text: 'Agent 底层原理', link: '/notes/01-llm-inference-kv-cache' },
+      { text: '研习室首页', link: '/' },
+      { text: '第 1 阶 · 推理与缓存', link: '/notes/01-llm-inference-kv-cache' },
       { text: 'CPU 与 GPU（含视频）', link: '/notes/01b-cpu-vs-gpu-hardware' },
+      { text: '第 2 阶 · Tool Calling', link: '/notes/02-tool-calling-agent-loop' },
     ],
-    sidebar: [
-      {
-        text: 'Agent 底层原理路线',
-        items: scanNotesSidebar(),
-      },
-      ...(demoItems.length > 0
-        ? [{ text: '可交互原理实验室', items: demoItems }]
-        : []),
-    ],
+    sidebar: {
+      '/notes/': [
+        {
+          text: 'Agent 底层原理路线',
+          items: scanNotesSidebar(),
+        },
+        ...(demoItems.length > 0
+          ? [{ text: '可交互原理实验室', items: demoItems }]
+          : []),
+      ],
+    },
     outline: {
       level: [2, 3],
       label: '本页目录',
