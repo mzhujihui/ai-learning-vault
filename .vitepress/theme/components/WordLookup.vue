@@ -320,8 +320,8 @@ onUnmounted(() => {
             :class="{ 'is-speaking': speaking === 'normal' }"
             @click="speak('normal')"
           >
-            <span aria-hidden="true">🔊</span>
-            <span>{{ speaking === 'normal' ? '朗读中…' : '朗读' }}</span>
+            <span class="wl-icon" aria-hidden="true">🔊</span>
+            <span>朗读</span>
           </button>
           <button
             type="button"
@@ -329,7 +329,7 @@ onUnmounted(() => {
             :class="{ 'is-speaking': speaking === 'slow' }"
             @click="speak('slow')"
           >
-            <span aria-hidden="true">🐢</span>
+            <span class="wl-icon" aria-hidden="true">🐢</span>
             <span>0.7x 慢读</span>
           </button>
         </div>
@@ -342,9 +342,7 @@ onUnmounted(() => {
 .wl-card {
   position: fixed;
   z-index: 120;
-  width: max-content;
-  min-width: 224px;
-  max-width: 310px;
+  width: 268px;
   transform: translate(-50%, -100%);
   background: var(--paper-elev);
   border: 1px solid var(--keyline);
@@ -432,6 +430,15 @@ onUnmounted(() => {
   background: var(--copper);
   color: #fbf9f4;
   border-color: var(--copper);
+}
+
+.wl-btn.is-speaking .wl-icon {
+  animation: wl-pulse 0.85s ease-in-out infinite;
+}
+
+@keyframes wl-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
 }
 
 .wl-fade-enter-active,
