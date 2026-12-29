@@ -13,9 +13,15 @@
 | `videos/` | Drawcast 白板脚本源码（`.drawcast.json`）与台词分镜 | ✅ 是 |
 | `videos/out/` | 渲染输出的 1080p MP4 视频与音频成品（已 `.gitignore`） | ❌ 否（防仓库膨胀） |
 
-## 快速浏览
+## 快速浏览（VitePress 2.0 · Vite 8 + Rolldown）
 
-双击打开根目录 `index.html`（或运行 `python3 -m http.server 8765` 访问 `http://127.0.0.1:8765`），即可一站式浏览全部学习进度与交互实验。
+```bash
+npm install      # 首次拉取依赖
+npm run dev      # 启动本地知识站 http://localhost:5173（支持本地全文搜索、自动侧边栏与本地 MP4 流式播放）
+npm run build    # 构建静态站点校验
+```
+
+新增笔记放入 `notes/` 即可自动收录到左侧目录，无需手改路由。
 
 ## 已归档路线进度
 

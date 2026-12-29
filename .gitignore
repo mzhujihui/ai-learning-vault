@@ -1,4 +1,7 @@
-# 个人私密学习档案馆：大体积媒体与本地缓存不入 Git
+# 个人私密学习档案馆：大体积媒体、依赖与构建缓存不入 Git
+node_modules/
+.vitepress/dist/
+.vitepress/cache/
 *.mp4
 *.mov
 *.mkv

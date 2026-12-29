@@ -4,6 +4,14 @@
 - **类别**：第 1 阶硬件地基补课
 - **配套白板视频脚本**：`videos/01b-cpu-vs-gpu.drawcast.json`
 
+## 🎬 配套 Drawcast 白板动画（1080p 中文配音）
+
+<video controls preload="metadata" style="width: 100%; border-radius: 10px; margin: 12px 0; background: #faf8f5;" :src="'/local-videos/01b-cpu-vs-gpu.mp4'">
+  当前浏览器不支持 video 标签，请直接打开本地文件 `videos/out/01b-cpu-vs-gpu.mp4`。
+</video>
+
+> 若在本机尚未渲染视频，可执行 `drawcast-video` Skill 从 `videos/01b-cpu-vs-gpu.drawcast.json` 一键重渲至 `videos/out/01b-cpu-vs-gpu.mp4`。
+
 ---
 
 ## 1. 同一笔硅片预算，两种完全相反的雇人策略
